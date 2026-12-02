@@ -9,7 +9,7 @@ pipeline {
 
         stage("Create Venv") {
             steps {
-                sh "python3 -m venv venv"
+                sh "python -m venv venv"
             }
         }
 
@@ -32,6 +32,11 @@ pipeline {
         }
         failure {
             echo "========pipeline execution failed========"
+        }
+        always {
+            steps {
+                sh "rm -r ./venv"
+            }
         }
     }
 }
