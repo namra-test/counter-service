@@ -10,11 +10,10 @@ services:
       - public_net
       - db_net
     environment:
-      PORT: "8000"
+      PORT: "3000"
       APP_ENV: "dev"
-      APP_VERSION: "1.0.0"
       REDIS_HOST: cache_server
-      REDIS_PORT: 6379
+      REDIS_PORT: "6379"
 
   cache_server:
     image: redis:7
@@ -26,7 +25,7 @@ services:
 networks:
   public_net:
   db_net:
-    private: true
+    internal: true
 
 volumes:
   log_data:

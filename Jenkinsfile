@@ -7,22 +7,21 @@ pipeline {
             }
         }
 
-        stage("Create Venv") {
+        stage("Prepairing ENV") {
             steps {
-                sh "python -m venv venv"
+                sh "cp .env.example .env"
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                sh './vevn/Scripts/pip install -r requirements.txt'
-                sh './vevn/Scripts/python -m pytest test'
+                sh 'pmpn install'
             }
         }
 
-        stage("Test") {
+        stage("Run Tests") {
             steps {
-                sh "python -m pytest tests"
+                sh "pmpn run test"
             }
         }
     }
@@ -35,7 +34,7 @@ pipeline {
         }
         always {
             steps {
-                sh "rm -r ./venv"
+                sh "rm -r ./node_modules"
             }
         }
     }
