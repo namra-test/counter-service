@@ -19,7 +19,6 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'corepack enable'
                 sh 'pnpm install'
             }
         }
