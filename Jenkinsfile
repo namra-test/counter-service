@@ -19,7 +19,10 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'npm install'
+                sh '''
+                export npm_config_cache=$WORKSPACE/.npm
+                npm install
+                '''
             }
         }
 
