@@ -19,13 +19,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'pnpm install'
+                sh 'npm install'
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh 'pnpm test'
+                sh 'npm run test'
             }
         }
     }
