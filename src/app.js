@@ -6,12 +6,6 @@ const redisClient = require("./redis");
 
 const app = express();
 
-const PORT = process.env.PORT || 3000;
-
-(async () => {
-  await redisClient.connect();
-})();
-
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -28,7 +22,6 @@ app.get("/health", (req, res) => {
 });
 
 app.get("/counter", async (req, res) => {
-
   const count = await redisClient.incr("counter");
 
   log(`Counter endpoint called value=${count}`);
@@ -38,10 +31,6 @@ app.get("/counter", async (req, res) => {
     counter: count,
     redis: `${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`
   });
-});
-
-app.listen(PORT, () => {
-  console.log(`Running on port ${PORT}`);
 });
 
 module.exports = app;

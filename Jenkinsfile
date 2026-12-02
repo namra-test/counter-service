@@ -1,41 +1,44 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'node:22-alpine'
+        }
+    }
     stages {
-        stage("Checkout") {
+        stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
-        stage("Prepairing ENV") {
+        stage('Prepare Environment') {
             steps {
-                sh "cp .env.example .env"
+                sh 'cp .env.example .env'
             }
         }
 
         stage('Install Dependencies') {
             steps {
+                sh 'corepack enable'
                 sh 'pnpm install'
             }
         }
 
-        stage("Run Tests") {
+        stage('Run Tests') {
             steps {
-                sh "pnpm run test"
+                sh 'pnpm test'
             }
         }
     }
     post {
         success {
-            echo "========pipeline executed successfully ========"
+            echo '======== Tests Passed ========'
         }
         failure {
-            echo "========pipeline execution failed========"
+            echo '======== Tests Failed ========'
         }
         always {
-            steps {
-                sh "rm -r ./node_modules"
-            }
+            echo '======== Container will be removed automatically by Jenkins ========'
         }
     }
 }
