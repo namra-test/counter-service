@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    container_name: main_app
+    depends_on:
+      - cache_server
+    volumes:
+      - log_data:/app/logs
+    networks:
+      - public_net
+      - db_net
+    environment:
+      PORT: "8000"
+      APP_ENV: "dev"
+      APP_VERSION: "1.0.0"
+      REDIS_HOST: cache_server
+      REDIS_PORT: 6379
+
+  cache_server:
+    image: redis:7
+    networks:
+      - db_net
+    volumes:
+    - db_data:/data
+
+networks:
+  public_net:
+  db_net:
+    private: true
+
+volumes:
+  log_data:
+  db_data:
