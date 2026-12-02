@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json .
 COPY pnpm-lock.yaml .
 
-RUN pmpn install
+RUN pnpm install
 
 COPY . .
 
